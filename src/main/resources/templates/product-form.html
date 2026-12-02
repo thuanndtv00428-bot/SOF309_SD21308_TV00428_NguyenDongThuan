@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${product.id == 0} ? 'Thêm sản phẩm' : 'Sửa sản phẩm'">Form sản phẩm</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 20px; background: #4f46e5; color: white; border: none; cursor: pointer; }
+        .error { color: red; margin-bottom: 5px; }
+        a { margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <h2 th:text="${product.id == 0} ? 'Thêm sản phẩm mới' : 'Sửa sản phẩm'">Form</h2>
+    <div th:if="${errors}" id="error-list">
+        <div th:each="err : ${errors}" class="error" th:text="${err}"></div>
+    </div>
+    <form method="post" action="/products/save" id="productForm">
+        <input type="hidden" id="id" name="id" th:value="${product.id}">
+        <div class="form-group">
+            <label for="name">Tên sản phẩm</label>
+            <input type="text" id="name" name="name" th:value="${product.name}">
+        </div>
+        <div class="form-group">
+            <label for="price">Giá bán</label>
+            <input type="number" id="price" name="price" step="1000" th:value="${product.price}">
+        </div>
+        <div class="form-group">
+            <label for="quantity">Số lượng</label>
+            <input type="number" id="quantity" name="quantity" th:value="${product.quantity}">
+        </div>
+        <button type="submit" id="btnSave">Lưu</button>
+        <a href="/products">Hủy</a>
+    </form>
+</body>
+</html>
