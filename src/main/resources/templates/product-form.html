@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${product.id == 0} ? 'Thêm sản phẩm' : 'Sửa sản phẩm'">Form sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <span class="brand">📦 SOF309</span>
+            <a href="/home" class="nav-link">Trang chủ</a>
+            <a href="/products" class="nav-link active">Sản phẩm</a>
+            <a href="/logout" class="nav-link nav-logout">Đăng xuất</a>
+        </div>
+    </header>
+    <main class="container" style="max-width:560px">
+        <div class="card">
+            <h2 class="page-title" th:text="${product.id == 0} ? 'Thêm sản phẩm mới' : 'Sửa sản phẩm'">Form</h2>
+            <p class="page-sub">Nhập thông tin sản phẩm bên dưới.</p>
+            <div th:if="${errors}" id="error-list">
+                <div th:each="err : ${errors}" class="error" th:text="${err}"></div>
+            </div>
+            <form method="post" action="/products/save" id="productForm">
+                <input type="hidden" id="id" name="id" th:value="${product.id}">
+                <div class="form-group">
+                    <label for="name">Tên sản phẩm</label>
+                    <input type="text" id="name" name="name" th:value="${product.name}">
+                </div>
+                <div class="form-group">
+                    <label for="price">Giá bán</label>
+                    <input type="number" id="price" name="price" step="any" th:value="${product.price}">
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Số lượng</label>
+                    <input type="number" id="quantity" name="quantity" th:value="${product.quantity}">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="btnSave">Lưu</button>
+                    <a href="/products" class="btn btn-cancel">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

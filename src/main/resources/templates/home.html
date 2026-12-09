@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trang chủ - SOF309</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <span class="brand">📦 SOF309</span>
+            <a href="/home" class="nav-link active">Trang chủ</a>
+            <a href="/products" class="nav-link" id="linkProducts">Sản phẩm</a>
+            <a href="/logout" class="nav-link nav-logout" id="linkLogout">Đăng xuất</a>
+        </div>
+    </header>
+    <main class="container">
+        <section class="hero">
+            <h1>Trang chủ</h1>
+            <p class="welcome">Xin chào, <span id="username" th:text="${user}">User</span>!</p>
+            <p>Chào mừng bạn đến với hệ thống Quản lý Sản phẩm SOF309.</p>
+        </section>
+        <section class="feature-grid">
+            <div class="feature"><div class="icon">🛒</div><h3>Quản lý sản phẩm</h3><p>Xem danh sách, thêm mới, chỉnh sửa và xóa sản phẩm nhanh chóng.</p></div>
+            <div class="feature"><div class="icon">🔒</div><h3>Bảo mật tài khoản</h3><p>Đăng ký, đăng nhập với kiểm tra dữ liệu chặt chẽ.</p></div>
+            <div class="feature"><div class="icon">✅</div><h3>Kiểm thử tự động</h3><p>Được kiểm thử bằng JUnit và Selenium theo mô hình POM.</p></div>
+        </section>
+    </main>
+</body>
+</html>

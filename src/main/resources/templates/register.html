@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng ký - SOF309</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body class="auth">
+    <div class="auth-card">
+        <div class="logo">📝</div>
+        <h2>Đăng ký tài khoản</h2>
+        <p class="sub">Tạo tài khoản để bắt đầu sử dụng</p>
+        <div th:if="${errors}" id="error-list">
+            <div th:each="err : ${errors}" class="error" th:text="${err}"></div>
+        </div>
+        <form method="post" action="/register">
+            <div class="form-group">
+                <label for="username">Username (5-20 ký tự)</label>
+                <input type="text" id="username" name="username">
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+            </div>
+            <div class="form-group">
+                <label for="password">Mật khẩu (≥8 ký tự, có ký tự đặc biệt)</label>
+                <input type="password" id="password" name="password">
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Xác nhận mật khẩu</label>
+                <input type="password" id="confirmPassword" name="confirmPassword">
+            </div>
+            <button type="submit" id="btnRegister" class="btn-block">Đăng ký</button>
+        </form>
+        <a href="/login" class="link-center">Đã có tài khoản? Đăng nhập</a>
+    </div>
+</body>
+</html>
